@@ -1,0 +1,36 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Albumler sadece biz (Console/Admin) tarafindan eklenir; istemciden yazma kapali.
+    match /albums/{albumId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Herkes yorumlari okuyabilir. Yeni yorum eklemek icin anonim Firebase Auth
+    // sarti aranir ve deviceId alani, o oturumun gercek auth uid'i ile eslesmelidir
+    // (baskasi adina yorum yazmayi/silmeyi engeller). Yorum sahibi kendi
+    // yorumunu silebilir; degistirme (update) hicbir zaman acik degil.
+    match /comments/{commentId} {
+      allow read: if true;
+      allow create: if isValidComment(request.resource.data)
+        && request.auth != null
+        && request.resource.data.deviceId == request.auth.uid;
+      allow delete: if request.auth != null
+        && resource.data.deviceId == request.auth.uid;
+      allow update: if false;
+    }
+
+    function isValidComment(data) {
+      return data.keys().hasOnly(['albumId', 'nickname', 'rating', 'text', 'createdAt', 'deviceId'])
+        && data.albumId is string && data.albumId.size() > 0
+        && data.nickname is string && data.nickname.size() > 0 && data.nickname.size() <= 40
+        && data.rating is number && data.rating >= 1 && data.rating <= 5
+        && data.text is string && data.text.size() <= 500
+        && data.createdAt == request.time
+        && data.deviceId is string && data.deviceId.size() > 0;
+    }
+  }
+}

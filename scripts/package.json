@@ -1,0 +1,9 @@
+{
+  "name": "rock-sever-admin-scripts",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Rock Sever - Firestore toplu albüm yükleme scriptleri (Flutter uygulamasinin bir parcasi degildir).",
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}

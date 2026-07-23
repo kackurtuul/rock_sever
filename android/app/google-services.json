@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1019234762462",
+    "project_id": "rock-sever",
+    "storage_bucket": "rock-sever.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1019234762462:android:aea4d871f5176592d4cc4f",
+        "android_client_info": {
+          "package_name": "com.rocksever.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC8KRoQUuzgpazfZZD7YTH35nPjoIQGEuk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
